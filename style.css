@@ -36,25 +36,5 @@ canvas{position:fixed;left:0;top:0;display:block;opacity:0;transition:opacity 1.
 #menu a{display:block;padding:11px 12px;border-radius:9px;color:#fff;text-decoration:none;font-size:16px}
 #menu a:hover,#menu a[aria-current]{background:rgba(125,200,255,.18)}
 
-#share{position:fixed;left:0;right:0;bottom:0;visibility:hidden;padding:16px 16px calc(16px + env(safe-area-inset-bottom));background:rgba(6,14,32,.94);border-radius:22px 22px 0 0;box-shadow:0 -6px 30px rgba(0,0,0,.45);transform:translateY(110%);transition:transform .7s cubic-bezier(.2,.8,.2,1),visibility .7s}
-#share.on,.lite #share{transform:none;visibility:visible}
-#share>div{max-width:440px;margin:0 auto}
-#share p{margin:0 0 10px;text-align:center;font-size:16px;font-weight:600;line-height:1.35}
-#share .b,#share.mine .a{display:none}
-#share.mine .b{display:block}
-.point{text-align:center;font-size:30px;line-height:1.2;margin:0 auto 6px;animation:point 1.4s ease-in-out infinite}
-@keyframes point{50%{transform:translateY(3px) scale(1.06)}}
-#share:focus-within .point{visibility:hidden}
-.fields{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px}
-#nome,#ok{box-sizing:border-box;height:50px;border-radius:12px;font:700 18px/1 inherit;font-family:inherit;font-size:18px;font-weight:700}
-#nome{min-width:0;padding:0 16px;background:#fff;color:#172343;border:2px solid #93abca;-webkit-user-select:text;user-select:text}
-#nome::placeholder{color:#465670;opacity:1}
-#nome.no{animation:no .35s}
-@keyframes no{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
-#ok{background:#168344;color:#fff;border:2px solid #092b18;cursor:pointer}
-.row{display:flex;gap:10px}
-.row a{flex:1;height:54px;line-height:54px;border-radius:14px;text-align:center;text-decoration:none;font-size:18px;font-weight:700;color:#fff}
-#wa{background:#128247}
-#fb{background:#1668d8}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #ffd66b;outline-offset:2px}
-@media(prefers-reduced-motion:reduce){#hint em,.point,#ring i,#load{animation:none}}
+a:focus-visible,button:focus-visible{outline:3px solid #ffd66b;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#hint em,#ring i,#load{animation:none}}

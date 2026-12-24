@@ -13,18 +13,17 @@ const $ = id => document.getElementById(id);
 const rand = (a, b) => a + Math.random() * (b - a);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- name, language, sharing ---------- */
+/* ---------- name (?n=) and language (?l=) ---------- */
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode */ } } };
 const params = new URLSearchParams(location.search);
 const cleanName = s => (s || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 32);
 const name = cleanName(params.get('n'));
-const mine = !!name && params.has('moje');
 const lang = [params.get('l'), store.get('motorka_lang')].find(l => Object.hasOwn(LANGS, l)) || 'cs';
 const L = LANGS[lang];
 
 function pageUrl(changes) {
   const u = new URL(location.href), q = new URLSearchParams();
-  const v = { n: name, l: lang, moje: mine ? '1' : '', ...changes };
+  const v = { n: name, l: lang, ...changes };
   for (const k in v) if (v[k]) q.set(k, v[k]);
   u.search = q; u.hash = '';
   return u.href;
@@ -37,8 +36,6 @@ function setupText() {
   else $('intro').textContent = L.intro;
   $('hinttext').textContent = L.tapBike;
   $('h1').textContent = L.h1; $('m').textContent = L.msg; $('love').textContent = L.love;
-  $('ask').textContent = L.ask; $('nome').placeholder = L.ph; $('nome').setAttribute('aria-label', L.ph.replace('👉 ', '')); $('ok').textContent = L.ok;
-  $('yours').textContent = L.yours; $('send').textContent = L.send;
 
   const quick = lang === 'cs' ? 'sk' : 'cs';
   $('quick').textContent = LANGS[quick].name; $('quick').href = pageUrl({ l: quick });
@@ -46,21 +43,6 @@ function setupText() {
   for (const k in LANGS) { const a = document.createElement('a'); a.textContent = LANGS[k].name; a.href = pageUrl({ l: k }); if (k === lang) a.setAttribute('aria-current', 'true'); $('menu').append(a); }
   $('globe').onclick = () => $('globe').setAttribute('aria-expanded', String($('menu').classList.toggle('on')));
   store.set('motorka_lang', lang);
-
-  $('nome').value = mine ? name : cleanName(store.get('motorka_name'));
-  $('form').onsubmit = e => {
-    e.preventDefault();
-    const n = cleanName($('nome').value);
-    if (!n) { const i = $('nome'); i.classList.remove('no'); void i.offsetWidth; i.classList.add('no'); i.focus(); return; }
-    store.set('motorka_name', n);
-    location.href = pageUrl({ n, moje: '1' });
-  };
-  if (mine) {
-    const link = pageUrl({ moje: '' });
-    $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(L.wa + '\n' + link);
-    $('fb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(link);
-    $('share').classList.add('mine', 'on');
-  }
 }
 setupText();
 
@@ -236,8 +218,6 @@ const cam = view(0, 0, 0, 0, 0, 0); let move = null, current = 'far';
 cam.pos.copy(views.far.pos); cam.look.copy(views.far.look);
 const flyTo = (key, dur) => { current = key; move = { pos: cam.pos.clone(), look: cam.look.clone(), t0: now, dur }; };
 addEventListener('resize', () => {
-  // the on-screen keyboard also fires resize; ignore it
-  if (document.activeElement === $('nome') && innerWidth === W) return;
   resize(); move = null; cam.pos.copy(views[current].pos); cam.look.copy(views[current].look);
 });
 
@@ -266,7 +246,6 @@ function advance() {
     sphere(pA.set(GIFT.x, 0.6, GIFT.z), 130, 3, 1.4, GOLD, 1.5);
     for (const [d, x, y, z] of [[1, -2.6, 7.6, -5], [1.6, 2.6, 8.4, -4], [2.3, 0.2, 9.6, -6], [2.9, -3, 6.4, -3], [3.5, 3, 6.8, -5]]) setTimeout(() => rocket(x, y, z), d * 1000);
     if (name) setTimeout(() => show('msg'), 3800);
-    setTimeout(() => show('share'), 5600);
   }
 }
 
@@ -401,7 +380,7 @@ function frame(ms) {
 
   bloom.enabled = bloomOn; composer.render();
 
-  if (state === 0) { pA.copy(START); pA.y = 0.34; pin($('ring'), pA); pA.y = mine ? 0.95 : 0; pin($('hint'), pA, mine ? -26 : 20, hintHalf); }
+  if (state === 0) { pA.copy(START); pA.y = 0.34; pin($('ring'), pA); pA.y = 0; pin($('hint'), pA, 20, hintHalf); }
   else if (state === 3) { pA.copy(GIFT); pA.y = 0.3; pA.z += 0.4; pin($('ring'), pA); pA.y = 0; pin($('hint'), pA, 18, 110); }
   if (frames === 1) {
     document.body.classList.add('go'); flyTo('intro', calm ? 0.01 : 4.5);
