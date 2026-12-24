@@ -18,7 +18,7 @@ const store = { get(k) { try { return localStorage.getItem(k); } catch { return 
 const params = new URLSearchParams(location.search);
 const cleanName = s => (s || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 32);
 const name = cleanName(params.get('n'));
-const lang = [params.get('l'), store.get('motorka_lang')].find(l => Object.hasOwn(LANGS, l)) || 'cs';
+const lang = [params.get('l'), store.get('motorka_lang')].find(l => Object.keys(LANGS).includes(l)) || 'cs';
 const L = LANGS[lang];
 
 function pageUrl(changes) {
@@ -32,7 +32,7 @@ function pageUrl(changes) {
 function setupText() {
   document.documentElement.lang = lang;
   document.title = L.title;
-  if (name) { const b = document.createElement('b'); b.textContent = name; b.style.fontSize = `min(${Math.min(13, 150 / name.length).toFixed(1)}vw,56px)`; $('intro').append(b, L.introName); }
+  if (name) { const b = document.createElement('b'); b.textContent = name; b.style.fontSize = `min(${Math.min(13, 150 / name.length).toFixed(1)}vw,56px)`; const several = /[,&+]|\s(a|i|and|und)\s/i.test(name); $('intro').append(b, L.introVerb[several ? 1 : 0] + ' ' + L.introName); }
   else $('intro').textContent = L.intro;
   $('hinttext').textContent = L.tapBike;
   $('h1').textContent = L.h1; $('m').textContent = L.msg; $('love').textContent = L.love;

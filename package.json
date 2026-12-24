@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "build": "esbuild src/main.js --bundle --minify --target=es2022 --outfile=app.js",
+    "build": "esbuild src/main.js --bundle --minify --target=es2020 --outfile=app.js && node stamp.mjs",
     "start": "esbuild src/main.js --bundle --target=es2022 --outfile=app.js --servedir=. --serve=8000"
   },
   "keywords": [],

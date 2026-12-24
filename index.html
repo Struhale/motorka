@@ -14,7 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏍️</text></svg>">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=c1a0ea5692">
 </head>
 <body>
 <canvas id="c" aria-hidden="true"></canvas>
@@ -30,8 +30,8 @@
 <div class="t" id="msg"><h1 id="h1"></h1><p class="m" id="m"></p><p id="love"></p></div>
 <script>
 // No WebGL or a broken script: still show the greeting.
-addEventListener('error',function(){if(!document.body.classList.contains('go'))document.body.classList.add('lite')});
+addEventListener('error',function(){var c=document.body.classList;if(c.contains('go')||c.contains('lite'))return;c.add('lite');var n=new URLSearchParams(location.search).get('n');if(n)document.getElementById('love').append(' '+n.slice(0,32))});
 </script>
-<script src="app.js"></script>
+<script src="app.js?v=d2dd07c414"></script>
 </body>
 </html>
